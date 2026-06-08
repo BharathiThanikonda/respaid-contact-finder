@@ -1,0 +1,31 @@
+company_name,contact_name,contact_role,contact_email_or_phone,confidence_score,source,needs_human_review
+Cedar Ridge Plumbing LLC,Daniel Ortega,Owner,d.ortega@cedarridgeplumbing.com,100,mock://registry/ne/cedar-ridge-plumbing | mock://listing/cedar-ridge-plumbing | mock://enrichment/cedar-ridge-plumbing,false
+Bayview Auto Repair,Karen Liu,Owner,karen@bayviewauto.com,90,mock://registry/wa/bayview-auto-repair | mock://enrichment/bayview-auto-repair,false
+Sunbelt Roofing Co,,,,39,mock://listing/sunbelt-roofing | mock://enrichment/sunbelt-roofing,true
+Riverside Print & Sign,,,,16,mock://enrichment/riverside-print-sign,true
+Magnolia Family Dental,Dr. Patel,,,27,mock://listing/magnolia-family-dental,true
+Northgate HVAC Services,Thomas Reed,Registered Agent,,15,mock://registry/oh/northgate-hvac,true
+Pioneer Landscaping Inc,Maria Gomez,President,maria@pioneerlandscaping.com,100,mock://registry/id/pioneer-landscaping | mock://listing/pioneer-landscaping | mock://enrichment/pioneer-landscaping,false
+Harbor Light Electric,Sean Murphy,Owner,,64,mock://registry/ma/harbor-light-electric | mock://listing/harbor-light-electric,true
+Summit Pest Control,,,,16,mock://enrichment/summit-pest-control,true
+Greenfield Catering Group,Angela Brooks,Owner,a.brooks@greenfieldcater.com,88,mock://registry/mo/greenfield-catering | mock://enrichment/greenfield-catering,false
+Lakeside Auto Glass,Jeff,manager,jeff@lakesideglass.net,80,mock://listing/lakeside-auto-glass | mock://enrichment/lakeside-auto-glass,false
+Ironclad Welding Shop,Robert Kowalski,Owner,bob@ironcladweld.com,100,mock://registry/pa/ironclad-welding | mock://listing/ironclad-welding | mock://enrichment/ironclad-welding,false
+Coastal Breeze Pool Service,,,,0,mock://registry/fl/coastal-breeze-pool | mock://listing/coastal-breeze-pool,true
+Redwood Cabinetry,,,,0,,true
+Anchor Marine Supply,,,,33,mock://enrichment/anchor-marine,true
+Desert Sky Solar,,,,0,,true
+Brookside Veterinary Clinic,Dr. Emily Hart,Owner,emily.hart@brooksidevet.com,100,mock://registry/tn/brookside-vet | mock://listing/brookside-vet | mock://enrichment/brookside-vet,false
+Cornerstone Masonry,,,,0,,true
+Velvet Thread Tailoring,,,,0,,true
+Frontier Towing & Recovery,,,,0,,true
+Blue Heron Landscaping,,,,0,,true
+Ace Mobile Locksmith,,,,0,,true
+Maple Leaf Bakery,,,,12,mock://listing/maple-leaf-bakery,true
+Granite Peak Surveying,,,,0,,true
+Tidewater Plumbing & Heating,George Whitfield,Owner,g.whitfield@tidewaterph.com,89,mock://registry/va/tidewater-plumbing | mock://enrichment/tidewater-plumbing,false
+Sierra Vista Auto Body,,,,0,,true
+Hometown Hardware Co,,,,17,mock://enrichment/hometown-hardware,true
+Evergreen Tree Care,,,,0,,true
+Liberty Sign & Awning,,,,0,,true
+Crescent Moon Cafe,,,,0,,true
