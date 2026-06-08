@@ -19,21 +19,35 @@ I used Claude Code for this challenge. How I direct it:
   by unit tests, so I could check the model's output against my hand-computed expectations
   for the trap rows (conflicting names, generic mailboxes, no-channel owners).
 
-## Your last project (structured)
-<!-- Swap in a real prior project if you prefer; below is grounded in THIS challenge. -->
-- **One ambiguity I faced and how I resolved it:** what to do with a below-threshold row
-  where a *real, sourced* owner name exists but no trustworthy channel (Harbor Light).
-  I blanked the contact channel as required but kept the provenance-backed name for the
-  human reviewer, and documented the call rather than silently picking one.
-- **One tradeoff I made and why:** precision over recall — only 8/30 rows are auto-actionable.
-  In collections, a confidently-wrong contact costs far more than a miss, so I tuned the
-  model conservative and let the review pile be large on purpose.
-- **One mistake I made and what I changed:** my Stage-A plan defaulted to *owner-first*
-  persona ranking; the clarifications said *AP-first*. I changed the persona weights in the
-  build instead of leaving the plan's assumption in place.
-- **One review comment that made you change your mind:** <!-- TODO: a real one from your history -->
+## Your last project — multimodal RAG platform @ Texas Tech
+A retrieval platform serving 10,000+ users across 4 enterprise knowledge bases.
 
-## Anything you'd improve about THIS challenge or our CLAUDE.md
+- **One ambiguity I faced and how I resolved it:** It wasn't clear whether to build a
+  single monolithic retrieval pipeline or separate agents per knowledge base. At 4 KBs
+  and 10k+ users, the wrong call meant either bottlenecked throughput or an
+  unmaintainable tangle of special-case logic. I resolved it by optimizing for
+  independent scaling and failure isolation per domain rather than a single hot path.
+
+- **One tradeoff I made and why:** I chose a LangGraph multi-agent architecture — a
+  router agent classifies intent and delegates to specialized sub-agents — over a single
+  chain. This added orchestration complexity up front but unlocked independent scaling
+  per domain and cleaner failure isolation. The cost: more graph state to manage and
+  harder local debugging.
+
+- **One mistake I made and what I changed:** I skipped semantic caching at first,
+  assuming pgvector embedding lookups were fast enough. Under load, the real bottleneck
+  was LLM round-trips. Adding Redis with vector-similarity matching cut latency 55% and
+  LLM cost 40%. The lesson: profile the actual bottleneck *before* scaling ingestion, not
+  after.
+
+- **One review comment that changed my mind:** A reviewer flagged that my ingestion
+  pipeline wasn't idempotent — re-running it on unchanged documents would generate
+  duplicate embeddings in pgvector. I'd treated ingestion as a one-shot process rather
+  than an operational concern. I added document-hash dedup before upsert, which later
+  saved us from a double-indexing incident during a scheduled re-crawl. It changed how I
+  think about *every* pipeline now: idempotency is a first-class requirement, not a nice-to-have.
+
+## Anything you'd improve about THIS challenge or your CLAUDE.md
 - The repo ships on `master` with no commits, but `CLAUDE.md` says "primary branch is `main`."
   A one-line note (or shipping it on `main`) would remove a small ambiguity at the very start.
 - `CLAUDE.md` is Laravel-specific while the live challenge is language-agnostic; a short banner
